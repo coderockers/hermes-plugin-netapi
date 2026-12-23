@@ -45,7 +45,8 @@ def call(method: str, params: dict) -> dict:
                                  headers={"Accept": "application/json", "User-Agent": USER_AGENT})
     tok = token()
     if tok:
-        req.add_header("Authorization", "Bearer " + tok)
+        # not repeated on a redirect, so the token never reaches another host
+        req.add_unredirected_header("Authorization", "Bearer " + tok)
     status = 200
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
